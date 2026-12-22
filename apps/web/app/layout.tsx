@@ -3,7 +3,7 @@ import React from 'react'
 import { Geist, Geist_Mono, Black_Han_Sans } from 'next/font/google'
 import '@workspace/ui/globals.css'
 import { Providers } from '@/components/providers'
-import { SiteHeader } from '@/components/site-header'
+import { RouteHeader } from '@/components/route-header'
 
 const fontSans = Geist({
   subsets: ['latin'],
@@ -27,12 +27,12 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="dark">
+    <html lang="ko" suppressHydrationWarning className="dark">
       <body
         className={`${fontSans.variable} ${fontMono.variable} ${blackHanSans.variable} bg-background text-foreground flex min-h-screen flex-col font-sans antialiased`}
       >
         <Providers>
-          <SiteHeader />
+          <RouteHeader />
           <main className="flex-1">{children}</main>
         </Providers>
       </body>
