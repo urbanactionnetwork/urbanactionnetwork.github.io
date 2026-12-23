@@ -1,4 +1,5 @@
 import React from 'react'
+import Script from 'next/script'
 
 import { Geist, Geist_Mono, Black_Han_Sans } from 'next/font/google'
 import '@workspace/ui/globals.css'
@@ -35,6 +36,25 @@ export default function RootLayout({
           <RouteHeader />
           <main className="flex-1">{children}</main>
         </Providers>
+        <Script id="dosi-ga4-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('consent', 'default', {
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied'
+            });
+            gtag('js', new Date());
+            gtag('config', 'G-YVXWFFG7SG', {
+              allow_google_signals: false,
+              allow_ad_personalization_signals: false
+            });`}
+        </Script>
+        <Script
+          id="dosi-ga4-script"
+          src="https://www.googletagmanager.com/gtag/js?id=G-YVXWFFG7SG"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )
