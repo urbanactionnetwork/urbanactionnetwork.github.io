@@ -10,5 +10,6 @@
 /* Reserve the full embedded grid and badge height so the iframe's scrollbar
    cannot change the grid width and trigger a resize loop. */
 .widget-feed{width:100%;min-width:0;container-type:inline-size}
-.widget-feed iframe{display:block;width:100%;border:0;background:transparent;height:calc(100cqw / 3 + 85px)}
+/* Match Fugte's light document so the browser composites its transparent canvas. */
+.widget-feed iframe{display:block;width:100%;border:0;color-scheme:light;background:#d5e0d0;height:calc(100cqw / 3 + 85px)}
 @container (max-width:420px){.widget-feed iframe{height:max(360px,calc(100cqw + 80px))}}
